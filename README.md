@@ -6,14 +6,21 @@ DC01(Domain Controller):
 - Runs Active Directory Domain Service (AD DS)
 - 
 
-MGMT01(Management):
-- Acts as a Tier 1 member server which hosts AD CS for internal Certificate Authority, SMB file shares with NTFS permissions, Windows Admin Center, and Group Policy Management
+CA01(Certificate Authority):
+- Acts as a Tier0\Servers member server which hosts AD CS for internal Certificate Authority
 - Runs Active Directory Certificate Service (AD CS)
-- 
 
 PAW01(Privileged Access Workstation):
-- Acts as a corporate endpoint and IT admin workstation
+- Acts as a Tier0\Devices IT admin workstation
 - Runs RSAT (Remote Server Administration Tool)
+-
+
+MGMT01(Management):
+- Acts as a Tier1\Servers member server which hosts SMB file shares with NTFS permissions, Windows Admin Center, and Group Policy Management
+- 
+
+WS01(Workstation):
+- Acts as a Tier2\Workstations member to simulate a standard Windows 11 user endpoint
 - 
 
 ## Set up:
@@ -33,4 +40,9 @@ PAW01(Privileged Access Workstation):
   - `OOBE\BYPASSNRO` or `start ms-cxh:localonly`
 - 
 
-##
+## Recent Changes:
+12/18/26
+- Added an Organizational Unit with 3 tiers, each with different groups nested in the tiers
+- Moved MGMT01 and PAW01 to there respective tiers and group
+- Created and provisioned two new VMs (CA01 and WS01)
+- Added CA01 to the domain and Tier0\Servers group
